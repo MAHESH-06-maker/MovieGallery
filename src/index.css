@@ -1,0 +1,347 @@
+@import "tailwindcss";
+
+/* ─── Modernist Matinee Design System ─── */
+
+/* Google Font – loaded via index.html */
+:root {
+  --color-cream: #fcf9f8;
+  --color-terracotta: #d95030;
+  --color-terracotta-dark: #b83d22;
+  --color-charcoal: #2c2a27;
+  --color-mustard: #e8a825;
+  --color-sage: #6b8f71;
+  --color-sage-dark: #4e6b53;
+  --color-warm-gray: #8c8680;
+  --color-cream-dark: #f0ebe7;
+  --color-cream-border: #d9d2cc;
+
+  --font-main: 'Archivo Narrow', 'Arial Narrow', Arial, sans-serif;
+
+  /* Grain SVG as data URI */
+  --grain-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+}
+
+/* ── Global Reset & Base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-main);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* Grain overlay on every page */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: var(--grain-url);
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 1;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-main);
+  font-weight: 700;
+  color: var(--color-charcoal);
+  letter-spacing: -0.01em;
+}
+
+a {
+  font-family: var(--font-main);
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-main);
+}
+
+/* ── Utility classes ── */
+.mm-surface {
+  background-color: var(--color-cream);
+}
+
+.mm-surface-dark {
+  background-color: var(--color-cream-dark);
+}
+
+.mm-terracotta {
+  background-color: var(--color-terracotta);
+  color: var(--color-cream);
+}
+
+.mm-terracotta:hover {
+  background-color: var(--color-terracotta-dark);
+}
+
+.mm-charcoal {
+  background-color: var(--color-charcoal);
+  color: var(--color-cream);
+}
+
+.mm-sage {
+  background-color: var(--color-sage);
+  color: var(--color-cream);
+}
+
+/* ── Grain texture on any surface ── */
+.mm-grain {
+  position: relative;
+  overflow: hidden;
+}
+
+.mm-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain-url);
+  background-size: 200px 200px;
+  pointer-events: none;
+  opacity: 0.6;
+  z-index: 1;
+}
+
+/* ── Geometric shape decorations ── */
+.geo-circle {
+  border-radius: 50%;
+}
+
+.geo-square {
+  border-radius: 2px;
+}
+
+/* ── Buttons ── */
+.btn-terracotta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-terracotta);
+  color: var(--color-cream);
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.65rem 1.5rem;
+  border: 2px solid var(--color-terracotta);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-terracotta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain-url);
+  background-size: 200px 200px;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.btn-terracotta:hover {
+  background-color: var(--color-terracotta-dark);
+  border-color: var(--color-terracotta-dark);
+  transform: translateY(-1px);
+}
+
+.btn-sage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-sage);
+  color: var(--color-cream);
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.65rem 1.5rem;
+  border: 2px solid var(--color-sage);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.btn-sage:hover {
+  background-color: var(--color-sage-dark);
+  border-color: var(--color-sage-dark);
+  transform: translateY(-1px);
+}
+
+.btn-charcoal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-charcoal);
+  color: var(--color-cream);
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.65rem 1.5rem;
+  border: 2px solid var(--color-charcoal);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.btn-charcoal:hover {
+  background-color: #1a1917;
+  transform: translateY(-1px);
+}
+
+/* ── Input / Select styles ── */
+.mm-input {
+  width: 100%;
+  background-color: var(--color-cream);
+  border: 2px solid var(--color-cream-border);
+  color: var(--color-charcoal);
+  font-family: var(--font-main);
+  font-size: 1rem;
+  padding: 0.7rem 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+}
+
+.mm-input:focus {
+  border-color: var(--color-terracotta);
+  box-shadow: 0 0 0 3px rgba(217, 80, 48, 0.15);
+}
+
+.mm-input::placeholder {
+  color: var(--color-warm-gray);
+  font-style: italic;
+}
+
+.mm-label {
+  display: block;
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-charcoal);
+  margin-bottom: 0.4rem;
+}
+
+/* ── Cards ── */
+.mm-card {
+  background-color: var(--color-cream-dark);
+  border: 2px solid var(--color-cream-border);
+  transition: transform 0.25s, box-shadow 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.mm-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 6px 6px 0 var(--color-terracotta);
+}
+
+/* TinyMCE themed wrapper */
+.mm-rte-wrapper .tox-tinymce {
+  border: 2px solid var(--color-cream-border) !important;
+  border-radius: 0 !important;
+}
+
+/* ── Divider with geometric accent ── */
+.mm-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--color-warm-gray);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.mm-divider::before,
+.mm-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-cream-border);
+}
+
+/* ── Animate-pulse override for skeleton ── */
+@keyframes mm-pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.mm-pulse {
+  animation: mm-pulse 1.6s ease-in-out infinite;
+}
+
+/* ── Scroll-bar minimal style ── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-cream-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-warm-gray);
+}
+
+/* Post editor responsive height */
+@media (max-width: 1024px) {
+  .mm-rte-wrapper .tox-tinymce {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 640px) {
+  .mm-rte-wrapper .tox-tinymce {
+    min-height: 320px;
+  }
+
+  .mm-rte-wrapper .tox-toolbar__group {
+    padding: 0 2px;
+  }
+
+  .mm-rte-wrapper .tox-toolbar-overlord {
+    overflow-x: auto;
+  }
+}
