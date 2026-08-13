@@ -7,11 +7,13 @@ import { useForm } from "react-hook-form"
 import Input from "../Input";
 import Button from "../Button/Button";
 import Logo from "../Logo";
+import { FaEye, FaEyeSlash } from 'react-icons/fa'
 
 const Login = () => {
   const dispatch = useDispatch();
   const [error, setError] = useState("");
   const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false);
 
   // 1. Destructure formState: { errors } to capture field-level validation errors
   const { register, handleSubmit, formState: { errors } } = useForm();
@@ -122,25 +124,81 @@ const Login = () => {
 
               {/* Password Field */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                <label style={{ fontFamily: 'var(--font-main)', fontWeight: 700, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-charcoal)' }}>
+                <label
+                  style={{
+                    fontFamily: 'var(--font-main)',
+                    fontWeight: 700,
+                    fontSize: '0.75rem',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.1em',
+                    color: 'var(--color-charcoal)'
+                  }}
+                >
                   Password
                 </label>
-                <Input
-                  style={{
-                    width: '100%', backgroundColor: 'var(--color-cream)', border: '2px solid var(--color-cream-border)',
-                    color: 'var(--color-charcoal)', fontFamily: 'var(--font-main)', fontSize: '0.95rem',
-                    padding: '0.7rem 1rem', outline: 'none', transition: 'border-color 0.2s',
-                  }}
-                  type="password"
-                  placeholder="Enter your password"
-                  {...register("password", {
-                    required: "Password is required",
-                  })}
-                />
+
+                {/* Password input + eye button */}
+                <div style={{ position: 'relative', width: '100%' }}>
+
+                  <Input
+                    style={{
+                      width: '100%',
+                      backgroundColor: 'var(--color-cream)',
+                      border: '2px solid var(--color-cream-border)',
+                      color: 'var(--color-charcoal)',
+                      fontFamily: 'var(--font-main)',
+                      fontSize: '0.95rem',
+                      padding: '0.7rem 3rem 0.7rem 1rem',
+                      outline: 'none',
+                      transition: 'border-color 0.2s',
+                    }}
+                    type={showPassword ? 'text' : 'password'}
+                    placeholder="Enter your password"
+                    {...register("password", {
+                      required: "Password is required",
+                    })}
+                  />
+
+                  {/* Eye Button */}
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    style={{
+                      position: 'absolute',
+                      right: '12px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      border: 'none',
+                      background: 'transparent',
+                      padding: '4px',
+                      cursor: 'pointer',
+                      color: 'var(--color-warm-gray)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  >
+                    {showPassword ? <FaEye size={16} /> : <FaEyeSlash size={16} />}
+                  </button>
+
+                </div>
+
                 {errors.password && (
-                  <p style={{ color: 'var(--color-terracotta)', fontSize: '0.82rem', fontFamily: 'var(--font-main)', fontWeight: 600, margin: 0 }}>{errors.password.message}</p>
+                  <p
+                    style={{
+                      color: 'var(--color-terracotta)',
+                      fontSize: '0.82rem',
+                      fontFamily: 'var(--font-main)',
+                      fontWeight: 600,
+                      margin: 0
+                    }}
+                  >
+                    {errors.password.message}
+                  </p>
                 )}
               </div>
+
 
               {/* Submit Button */}
               <Button

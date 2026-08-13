@@ -4,7 +4,8 @@ const LoadingCard = () => {
   return (
     <div
       style={{
-        width: 288,
+        width: '100%',
+        maxWidth: 350,
         backgroundColor: 'var(--color-cream-dark)',
         border: '2px solid var(--color-cream-border)',
         overflow: 'hidden',
@@ -13,7 +14,7 @@ const LoadingCard = () => {
       className="mm-pulse"
     >
       {/* Placeholder poster */}
-      <div style={{ height: 384, backgroundColor: 'var(--color-cream-border)', position: 'relative', overflow: 'hidden' }}>
+      <div style={{ aspectRatio: '210 / 295', backgroundColor: 'var(--color-cream-border)', position: 'relative', overflow: 'hidden' }}>
         {/* Geometric shapes as skeleton */}
         <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', width: 72, height: 72, borderRadius: '50%', border: '4px solid rgba(140,134,128,0.2)' }} />
         <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', width: 28, height: 28, borderRadius: '50%', backgroundColor: 'rgba(140,134,128,0.2)' }} />

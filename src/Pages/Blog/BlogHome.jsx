@@ -47,10 +47,10 @@ const BlogHome = () => {
       <Container>
         {/* Heading */}
         <div style={{ marginBottom: '2rem' }}>
-          <h1 style={{ fontFamily: 'var(--font-main)', fontWeight: 800, fontSize: 'clamp(1.8rem, 4vw, 2.6rem)', color: 'var(--color-charcoal)', textTransform: 'uppercase', letterSpacing: '-0.01em', margin: 0 }}>
+          <h1 style={{ textAlign:"center", fontFamily: 'var(--font-main)', fontWeight: 800, fontSize: 'clamp(1.8rem, 4vw, 2.6rem)', color: 'var(--color-charcoal)', textTransform: 'uppercase', letterSpacing: '-0.01em', margin: 0 }}>
             All Posts
           </h1>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.5rem' }}>
+          <div style={{ justifyContent:"center",display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.5rem' }}>
             <div style={{ width: 32, height: 2, backgroundColor: 'var(--color-terracotta)' }} />
             <div style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: 'var(--color-terracotta)' }} />
             <div style={{ width: 32, height: 2, backgroundColor: 'var(--color-terracotta)' }} />

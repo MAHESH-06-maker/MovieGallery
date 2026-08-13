@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Navbar } from '../../components'
 import ScrollAnimationBackground from '../../components/ScrollAnimationBackground'
+import MobileHeroBackground from '../../components/MobileHeroBackground'
 import { popularMoives } from '../../api/MovieApi'
 
 const Home = () => {
@@ -9,6 +10,14 @@ const Home = () => {
   const [movies, setMovies] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [isMobile, setIsMobile] = useState(() => window.innerWidth < 640)
+
+  // Track viewport width to switch hero mode
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 640)
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
 
   useEffect(() => {
     const fetchMovies = async () => {
@@ -75,6 +84,113 @@ const Home = () => {
         {/* =========================================================
             HERO
         ========================================================= */}
+
+        {/* ── MOBILE HERO (static glowing background, no animation) ─ */}
+        {isMobile && (
+          <section
+            className="relative h-screen w-full"
+            style={{ backgroundColor: colors.dark }}
+          >
+            <MobileHeroBackground />
+
+            {/* Same gradient overlay as desktop */}
+            <div
+              className="absolute inset-0 z-10 pointer-events-none"
+              style={{
+                background: 'linear-gradient(0deg, rgba(10,10,10,0.35) 0%, transparent 20%)',
+              }}
+            />
+
+            {/* Hero content — centred for portrait mobile */}
+            <div className="absolute inset-x-0 top-1/2 z-30 -translate-y-1/2 px-5">
+              <div className="flex flex-col items-start gap-0">
+
+                {/* Eyebrow */}
+                <div className="mb-4 flex items-center gap-3">
+                  <span className="h-[2px] w-8" style={{ backgroundColor: colors.orangeDark }} />
+                  <span
+                    className="text-[10px] font-bold uppercase tracking-[0.28em]"
+                    style={{ color: '#ddd', textShadow: '0 1px 8px rgba(0,0,0,0.9)' }}
+                  >
+                    The Digital Cinema Archive
+                  </span>
+                </div>
+
+                {/* Title */}
+                <h1
+                  className="text-[clamp(3rem,14vw,5rem)] font-black uppercase leading-[0.82] tracking-[-0.04em]"
+                  style={{
+                    color: '#f0ece4',
+                    textShadow: '0 2px 20px rgba(0,0,0,0.9), 0 1px 3px rgba(0,0,0,0.8)',
+                  }}
+                >
+                  Cinema
+                  <span
+                    className="block"
+                    style={{
+                      color: colors.orange,
+                      textShadow: '0 2px 20px rgba(0,0,0,0.8)',
+                    }}
+                  >
+                    Archive
+                  </span>
+                </h1>
+
+                {/* Description */}
+                <p
+                  className="mt-5 text-xs leading-6 font-medium max-w-[280px]"
+                  style={{
+                    color: 'rgba(243,235,221,0.75)',
+                    textShadow: '0 1px 10px rgba(0,0,0,0.9)',
+                  }}
+                >
+                  Curating the finest in cinematic storytelling. Explore timeless classics and modern masterpieces.
+                </p>
+
+                {/* Stats row */}
+                <div className="mt-5 flex items-center gap-6">
+                  <div>
+                    <p className="text-lg font-black" style={{ color: colors.orange }}>500+</p>
+                    <p className="text-[9px] font-bold uppercase tracking-[0.2em]" style={{ color: colors.muted }}>Curated Films</p>
+                  </div>
+                  <div className="h-8 w-px" style={{ backgroundColor: 'rgba(243,235,221,0.2)' }} />
+                  <div>
+                    <p className="text-lg font-black" style={{ color: '#f0ece4' }}>4.9★</p>
+                    <p className="text-[9px] font-bold uppercase tracking-[0.2em]" style={{ color: colors.muted }}>Avg Rating</p>
+                  </div>
+                </div>
+
+                {/* CTA buttons */}
+                <div className="mt-7 flex w-full flex-col gap-3">
+                  <Link
+                    to="/gallery"
+                    className="flex h-13 w-full items-center justify-center text-xs font-black uppercase tracking-[0.18em]"
+                    style={{ backgroundColor: colors.orange, color: '#111', boxShadow: '0 8px 24px rgba(0,0,0,0.5)' }}
+                  >
+                    Explore Gallery
+                  </Link>
+                  <Link
+                    to="/blogHome"
+                    className="flex h-13 w-full items-center justify-center border text-xs font-bold uppercase tracking-[0.16em]"
+                    style={{
+                      borderColor: 'rgba(243,235,221,0.3)',
+                      backgroundColor: 'rgba(16,16,16,0.6)',
+                      color: colors.cream,
+                      boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
+                      backdropFilter: 'blur(8px)',
+                    }}
+                  >
+                    Blog &amp; Reviews
+                  </Link>
+                </div>
+
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ── DESKTOP HERO (scroll-based canvas animation) ────────── */}
+        {!isMobile && (
         <section
           ref={heroRef}
           className="relative min-h-[430vh] w-full"
@@ -97,11 +213,11 @@ const Home = () => {
               }}
             />
 
-            <div className="absolute inset-x-0 top-1/2 z-30 -translate-y-1/2 px-6 sm:px-10 lg:px-14 xl:px-20">
-              <div className="mx-auto flex w-full max-w-[1800px] items-center justify-between">
+            <div className="absolute inset-x-0 top-1/2 z-30 -translate-y-1/2 px-5 sm:px-10 lg:px-14 xl:px-20">
+              <div className="mx-auto flex w-full max-w-[1800px] items-center justify-between gap-6">
 
                 {/* LEFT CONTENT */}
-                <div className="max-w-[300px] sm:max-w-[380px] lg:max-w-[440px] mt-13">
+                <div className="w-full max-w-full sm:max-w-[380px] lg:max-w-[440px] mt-6 sm:mt-13">
 
                   <div className="mb-5 flex items-center gap-3">
                     <span
@@ -121,7 +237,7 @@ const Home = () => {
                   </div>
 
                   <h1
-                    className="text-[clamp(3.5rem,8vw,7rem)] font-black uppercase leading-[0.78] tracking-[-0.045em]"
+                    className="text-[clamp(2.4rem,7vw,7rem)] font-black uppercase leading-[0.82] tracking-[-0.045em]"
                     style={{
                       color: colors.dark,
                       textShadow:
@@ -142,22 +258,21 @@ const Home = () => {
                   </h1>
 
                   <p
-                    className="mt-7 text-sm leading-7 font-semibold sm:text-[15px]"
+                    className="mt-4 sm:mt-7 text-xs leading-6 font-semibold sm:text-sm sm:leading-7"
                     style={{
                       color: '#222',
                       textShadow: '0 2px 15px rgba(255,255,255,0.9)',
                     }}
                   >
-                    Curating the finest in cinematic storytelling. Step into the
-                    viewing room and explore timeless classics and modern
-                    masterpieces.
+                    Curating the finest in cinematic storytelling. Explore
+                    timeless classics and modern masterpieces.
                   </p>
 
-                  <div className="mt-7 flex items-center gap-8">
+                  <div className="mt-4 sm:mt-7 flex items-center gap-6 sm:gap-8">
 
                     <div>
                       <p
-                        className="text-xl font-black sm:text-2xl"
+                        className="text-lg font-black sm:text-2xl"
                         style={{
                           color: colors.orangeDark,
                           textShadow: '0 2px 10px rgba(255,255,255,0.8)',
@@ -167,7 +282,7 @@ const Home = () => {
                       </p>
 
                       <p
-                        className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em]"
+                        className="mt-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em]"
                         style={{
                           color: '#333',
                           textShadow: '0 2px 10px rgba(255,255,255,0.8)',
@@ -178,13 +293,13 @@ const Home = () => {
                     </div>
 
                     <div
-                      className="h-9 w-px"
+                      className="h-8 w-px"
                       style={{ backgroundColor: 'rgba(16,16,16,0.4)' }}
                     />
 
                     <div>
                       <p
-                        className="text-xl font-black sm:text-2xl"
+                        className="text-lg font-black sm:text-2xl"
                         style={{
                           color: colors.dark,
                           textShadow: '0 2px 10px rgba(255,255,255,0.8)',
@@ -194,7 +309,7 @@ const Home = () => {
                       </p>
 
                       <p
-                        className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em]"
+                        className="mt-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em]"
                         style={{
                           color: '#333',
                           textShadow: '0 2px 10px rgba(255,255,255,0.8)',
@@ -206,39 +321,10 @@ const Home = () => {
 
                   </div>
 
-                  {/* MOBILE BUTTONS */}
-                  <div className="mt-8 flex w-full flex-col gap-3 sm:hidden">
-
-                    <Link
-                      to="/gallery"
-                      className="flex h-14 w-full items-center justify-center text-xs font-black uppercase tracking-[0.16em]"
-                      style={{
-                        backgroundColor: colors.orange,
-                        color: '#111',
-                        boxShadow: '0 8px 20px rgba(0,0,0,0.3)',
-                      }}
-                    >
-                      Explore Gallery
-                    </Link>
-
-                    <Link
-                      to="/blogHome"
-                      className="flex h-14 w-full items-center justify-center border text-xs font-bold uppercase tracking-[0.16em]"
-                      style={{
-                        borderColor: colors.dark,
-                        backgroundColor: colors.dark,
-                        color: colors.cream,
-                        boxShadow: '0 8px 20px rgba(0,0,0,0.3)',
-                      }}
-                    >
-                      Blog & Reviews
-                    </Link>
-
-                  </div>
                 </div>
 
                 {/* RIGHT ACTIONS */}
-                <div className="hidden shrink-0 flex-col gap-5 sm:flex -mt-16 lg:-mt-20">
+                <div className="hidden shrink-0 flex-col gap-5 sm:flex -mt-10 lg:-mt-16">
 
                   <Link
                     to="/gallery"
@@ -281,6 +367,7 @@ const Home = () => {
             </div>
           </div>
         </section>
+        )}
 
 
         {/* =========================================================
@@ -361,10 +448,11 @@ const Home = () => {
                 [1, 2, 3].map((i) => (
                   <div
                     key={i}
-                    className="h-[520px] animate-pulse"
+                    className="w-full animate-pulse"
                     style={{
                       ...ticketMaskStyle,
                       backgroundColor: colors.cream,
+                      aspectRatio: '100 / 150',
                     }}
                   />
                 ))
@@ -399,14 +487,12 @@ const Home = () => {
                     >
 
                       {/* TOP TICKET HEADER DETAILS */}
-                      <div className="mb-3 flex items-center justify-between px-2 pt-1">
-                        <span className="text-[9px] font-black uppercase tracking-[0.22em] text-[#111]">
-                          ADM: ONE
-                        </span>
-                        <span className="text-[10px] font-black tracking-[0.2em] text-[#B96818]">
-                          NO. {String(movie.id).padStart(4, '0')}
-                        </span>
-                      </div>
+{/* TOP TICKET HEADER DETAILS */}
+<div className="mb-3 flex items-center justify-center px-2 pt-1">
+  <span className="text-[10px] font-black tracking-[0.2em] text-[#B96818]">
+    NO. {String(movie.id)}
+  </span>
+</div>
 
                       {/* =====================================================
                           INNER RECTANGULAR MOVIE CARD

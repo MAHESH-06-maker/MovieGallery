@@ -1,11 +1,9 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { FaBars, FaTimes } from "react-icons/fa";
-import { useDispatch, useSelector } from 'react-redux'
+import { useSelector } from 'react-redux'
 import Container from '../Container/Container'
 import Logo from '../Logo'
 import LogoutButton from '../Button/LogoutButton'
-import authService from '../../appwrite/auth'
-import { logout, login } from '../../store/authSlice'
 import { useNavigate } from 'react-router-dom'
 
 // we are using this haeder to display the logout button to logged in user 
@@ -24,7 +22,16 @@ const Header = () => {
   const navItems = [
     {
       name: 'Home',
-      slug: "/blogHome",
+      // Guests should return to the public movie-gallery home page. The blog
+      // home remains the destination for signed-in users.
+      slug: "/",
+      active: true
+    },
+    {
+      name: 'All Post',
+      // Guests should return to the public movie-gallery home page. The blog
+      // home remains the destination for signed-in users.
+      slug: authStatus ? "/blogHome" : "/",
       active: true
     },
     {
