@@ -18,14 +18,14 @@ function getPalette(id) {
 }
 
 const PostCard = ({ $id, title, featuredImage }) => {
-    // Debug: inspect received props
-    // console.log("PostCard props:", { $id, title, featuredImage });
-
     const imageUrl = featuredImage ? databaseService.getFileView(featuredImage) : null;
-    // console.log("PostCard imageUrl:", imageUrl);
-
     const pal = getPalette($id);
     const initials = (title || 'PO').slice(0, 2).toUpperCase();
+
+    // Ticket shape clipping path for side notches
+    const ticketShapeStyle = {
+        clipPath: 'polygon(0% 0%, 100% 0%, 100% 70%, 94% 74%, 100% 78%, 100% 100%, 0% 100%, 0% 78%, 6% 74%, 0% 70%)',
+    };
 
     return (
         <div
@@ -36,14 +36,39 @@ const PostCard = ({ $id, title, featuredImage }) => {
                 fontFamily: 'var(--font-main)',
                 transition: 'transform 0.25s, box-shadow 0.25s',
                 position: 'relative',
-                overflow: 'hidden',
+                ...ticketShapeStyle,
             }}
-            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '4px 4px 0 var(--color-terracotta)'; }}
-            onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'none'; }}
+            onMouseEnter={e => {
+                e.currentTarget.style.transform = 'translateY(-4px)';
+                e.currentTarget.style.boxShadow = '4px 4px 0 var(--color-terracotta)';
+            }}
+            onMouseLeave={e => {
+                e.currentTarget.style.transform = 'none';
+                e.currentTarget.style.boxShadow = 'none';
+            }}
         >
             <Link to={`/post/${$id}`} style={{ textDecoration: 'none', display: 'block' }}>
+
+                {/* Top Ticket Stub Header */}
+                <div style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    padding: '0.5rem 0.875rem',
+                    backgroundColor: 'rgba(0, 0, 0, 0.15)',
+                    fontSize: '0.6rem',
+                    fontWeight: '800',
+                    letterSpacing: '0.18em',
+                    color: 'var(--color-charcoal)',
+                    textTransform: 'uppercase',
+                    borderBottom: '1px solid var(--color-cream-border)'
+                }}>
+                    <span>ADM: ONE</span>
+                    <span>TKT #{($id || '00').slice(-4).toUpperCase()}</span>
+                </div>
+
                 {/* Illustration / Image */}
-                <div style={{ width: '100%', height: 'clamp(220px, 25vw, 320px)', position: 'relative', overflow: 'hidden' }}>
+                <div style={{ width: '100%', height: 'clamp(200px, 22vw, 280px)', position: 'relative', overflow: 'hidden' }}>
                     {/* Flat geometric illustration background */}
                     <svg width="100%" height="100%" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style={{ position: 'absolute', inset: 0 }}>
                         <rect width="320" height="200" fill={pal.bg} />
@@ -87,8 +112,15 @@ const PostCard = ({ $id, title, featuredImage }) => {
                     ) : null}
                 </div>
 
-                {/* Title */}
-                <div style={{ padding: '0.875rem 1rem', borderTop: '2px solid var(--color-cream-border)' }}>
+                {/* Perforated Dashed Tear Line */}
+                <div style={{
+                    margin: '0.25rem 0.75rem',
+                    borderTop: '2px dashed var(--color-cream-border)',
+                    opacity: 0.6
+                }} />
+
+                {/* Title / Bottom Ticket Body */}
+                <div style={{ padding: '0.625rem 1rem 0.875rem 1rem' }}>
                     <h2 style={{
                         fontFamily: 'var(--font-main)',
                         fontWeight: 800,
@@ -102,6 +134,7 @@ const PostCard = ({ $id, title, featuredImage }) => {
                         {title}
                     </h2>
                 </div>
+
             </Link>
         </div>
     )
