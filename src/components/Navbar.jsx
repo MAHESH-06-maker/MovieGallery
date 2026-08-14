@@ -320,6 +320,15 @@ const Navbar = () => {
           >
             Favorites
           </NavLink>
+
+          <NavLink
+            to="/login"
+            className={mobileNavLinkClass}
+            style={mobileNavLinkStyle}
+            onClick={closeMenu}
+          >
+            Blog
+          </NavLink>
         </div>
       </div>
     </nav>

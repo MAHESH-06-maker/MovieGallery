@@ -1,9 +1,8 @@
-# Visit Movie Gallery: [movie-gallery-kryi.vercel.app](https://movie-gallery-kryi.vercel.app/)
+# Movie Gallery
 
 A responsive movie-discovery and blogging application built as a **practice project**. It was created to explore modern React development, API integration, client-side state management, authentication, and a backend-as-a-service workflow.
 
 The app presents a cinematic landing page, lets visitors browse and search shows, save favorites locally, and—after signing in—create and manage blog posts.
-
 
 ## Features
 
@@ -96,7 +95,9 @@ The posts table should support the fields used by the application: `title`, `con
 | `/allPost` | All active posts (authenticated) |
 | `/addPost` | Create a post (authenticated) |
 
+## Screenshot
 
+![Post form](./docs/Postform.png)
 
 ## Learning goals
 
