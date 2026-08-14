@@ -1,4 +1,4 @@
-#Visit Movie Gallery: movie-gallery-kryi.vercel.app
+# Visit Movie Gallery: [movie-gallery-kryi.vercel.app](https://movie-gallery-kryi.vercel.app/)
 
 A responsive movie-discovery and blogging application built as a **practice project**. It was created to explore modern React development, API integration, client-side state management, authentication, and a backend-as-a-service workflow.
 
